@@ -1,11 +1,206 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Habitly</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Habitly</h1>
-    <p>Created by Uma Maheswari</p>
+
+    <div class="wrapper">
+
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/sparkles.svg" alt="Logo">
+                </span>
+                <h2>Habitly</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#habits">My Habits</a>
+                <a href="#progress">Progress</a>
+            </nav>
+
+            <div class="profile">
+                <div class="avatar">U</div>
+                <span>Uma</span>
+            </div>
+        </header>
+
+        <section class="intro">
+            <div>
+                <p class="date">MONDAY, DECEMBER 1, 2026</p>
+                <h1>Good morning!</h1>
+                <p class="subtitle">
+                    Small steps every day lead to big changes.
+                    Keep going!
+                </p>
+            </div>
+            <div class="welcome-icon">
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/sprout.svg" alt="Plant">
+            </div>
+        </section>
+
+        <section class="summary" id="progress">
+
+            <div class="summary-box purple">
+                <div class="summary-top">
+                    <span>Total Habits</span>
+                    <span> <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/target.svg"
+                            alt="Target"></span>
+                </div>
+                <h2>05</h2>
+                <p>Your daily goals</p>
+            </div>
+
+            <div class="summary-box green">
+                <div class="summary-top">
+                    <span>Completed</span>
+                    <span> <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/circle-check.svg"
+                            alt="Completed"></span>
+                </div>
+                <h2>03</h2>
+                <p>Great progress today</p>
+            </div>
+
+            <div class="summary-box orange">
+                <div class="summary-top">
+                    <span>Current Streak</span>
+                    <span> <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/flame.svg"
+                            alt="Streak"></span>
+                </div>
+                <h2>07 Days</h2>
+                <p>Keep the momentum</p>
+            </div>
+
+            <div class="summary-box blue">
+                <div class="summary-top">
+                    <span>Success Rate</span>
+                    <span> <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/trending-up.svg"
+                            alt="Success Rate"></span>
+                </div>
+                <h2>75%</h2>
+                <p>You're doing amazing</p>
+            </div>
+
+        </section>
+
+        <section class="habit-section" id="habits">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Today's Habits</h2>
+                    <p>Build a better version of yourself.</p>
+                </div>
+                <span class="habit-count">3 of 5 completed</span>
+            </div>
+
+            <div class="habits">
+
+                <div class="habit">
+                    <div class="habit-icon water">
+                        <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/droplet.svg" alt="Water">
+                    </div>
+                    <span class="completed">✓ Completed</span>
+                    <h3>Drink 3L Water</h3>
+                    <p>Stay hydrated and healthy.</p>
+                    <div class="progress-info">
+                        <span>2.5L / 3L</span>
+                        <span>83%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill water-fill"></div>
+                    </div>
+                </div>
+
+                <div class="habit">
+                    <div class="habit-icon exercise">
+                        <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/dumbbell.svg" alt="Exercise">
+                    </div>
+                    <span class="completed">✓ Completed</span>
+                    <h3>Exercise 30 Minutes</h3>
+                    <p>Move your body every day.</p>
+                    <div class="progress-info">
+                        <span>30 / 30 min</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill exercise-fill"></div>
+                    </div>
+                </div>
+
+                <div class="habit">
+                    <div class="habit-icon exercise">
+                        <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/book-open.svg" alt="Book">
+                    </div>
+                    <span class="completed">✓ Completed</span>
+                    <h3>Read 20 Pages</h3>
+                    <p>Learn something new daily.</p>
+                    <div class="progress-info">
+                        <span>20 / 20 pages</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill reading-fill"></div>
+                    </div>
+                </div>
+
+                <div class="habit">
+                    <div class="habit-icon exercise">
+                        <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/brain.svg" alt="Brain">
+                    </div>
+                    <span class="pending">○ Pending</span>
+                    <h3>Meditate 10 Minutes</h3>
+                    <p>Relax your mind and focus.</p>
+                    <div class="progress-info">
+                        <span>0 / 10 min</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill meditation-fill"></div>
+                    </div>
+                </div>
+
+                <div class="habit">
+                    <div class="habit-icon exercise">
+                        <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/banana.svg" alt="Banana">
+                    </div>
+                    <span class="pending">○ Pending</span>
+                    <h3>Sleep 8 Hours</h3>
+                    <p>Give your body enough rest.</p>
+                    <div class="progress-info">
+                        <span>0 / 8 hours</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="fill sleep-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="quote">
+            <div class="habit-icon exercise">
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/heart.svg" alt="Heart">
+            </div>
+            <div>
+                <h3>Keep showing up!</h3>
+                <p>Consistency is more important than perfection.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Habitly. Build better habits, one day at a time.</p>
+        </footer>
+
+    </div>
+
 </body>
+
 </html>
