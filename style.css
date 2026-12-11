@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -18,6 +19,7 @@ body {
     margin: auto;
 }
 
+/* Header */
 
 .header {
     display: flex;
@@ -38,11 +40,9 @@ body {
     color: #6854d9;
 }
 
-.logo-icon {
-    background: #6854d9;
-    color: white;
-    padding: 8px 12px;
-    border-radius: 12px;
+.logo img {
+    width: 35px;
+    height: 35px;
 }
 
 nav {
@@ -80,12 +80,13 @@ nav a.active {
     place-items: center;
 }
 
+/* Welcome */
 
 .intro {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 45px 0 30px;
+    padding: 40px 0 25px;
 }
 
 .date {
@@ -101,21 +102,63 @@ nav a.active {
     margin-bottom: 10px;
 }
 
+.greeting-icon {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+}
+
 .subtitle {
     color: #89869d;
     font-size: 14px;
 }
 
-.welcome-icon {
-    font-size: 65px;
+.welcome-icon img {
+    width: 65px;
+    height: 65px;
 }
 
+/* Daily Quote */
+
+.quote {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #eeeaff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.quote-icon img {
+    width: 30px;
+    height: 30px;
+}
+
+.quote h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.quote p {
+    font-size: 13px;
+    color: #77748b;
+    line-height: 1.6;
+}
+
+.quote small {
+    display: block;
+    color: #6854d9;
+    margin-top: 5px;
+}
+
+/* Summary */
 
 .summary {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
 }
 
 .summary-box {
@@ -153,8 +196,9 @@ nav a.active {
     font-weight: 600;
 }
 
-.summary-top span:last-child {
-    font-size: 21px;
+.summary-top img {
+    width: 22px;
+    height: 22px;
 }
 
 .summary-box h2 {
@@ -167,6 +211,7 @@ nav a.active {
     color: #89869d;
 }
 
+/* Habits */
 
 .habit-section {
     margin-bottom: 40px;
@@ -197,6 +242,52 @@ nav a.active {
     font-size: 12px;
 }
 
+/* Add Habit Form */
+
+.add-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1px solid #e3e1ed;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+}
+
+.add-form input:focus {
+    border-color: #6854d9;
+}
+
+.add-form button {
+    background: #6854d9;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+.add-form button:hover {
+    background: #5540c5;
+}
+
+.add-form button span {
+    font-size: 19px;
+    margin-right: 5px;
+}
+
+/* Habit Cards */
+
 .habits {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -204,6 +295,7 @@ nav a.active {
 }
 
 .habit {
+    position: relative;
     background: white;
     padding: 23px;
     border: 1px solid #eeedf4;
@@ -212,8 +304,13 @@ nav a.active {
 }
 
 .habit:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: 0 10px 30px rgba(40, 30, 90, 0.08);
+}
+
+.habit.done {
+    border-color: #bdebd1;
+    background: #fbfffc;
 }
 
 .habit-icon {
@@ -222,55 +319,63 @@ nav a.active {
     display: grid;
     place-items: center;
     border-radius: 13px;
-    font-size: 23px;
     margin-bottom: 17px;
 }
 
-.water {
-    background: #e5f4ff;
+.habit-icon img {
+    width: 28px;
+    height: 28px;
 }
 
-.exercise {
-    background: #ffede5;
-}
-
-.reading {
-    background: #f1eaff;
-}
-
-.meditation {
-    background: #e6f8ee;
-}
-
-.sleep {
-    background: #fff0e5;
-}
-
-.completed,
-.pending {
-    font-size: 11px;
-    font-weight: 600;
-    float: right;
-    margin-top: -53px;
-}
-
-.completed {
-    color: #20a66a;
-}
-
-.pending {
-    color: #e29a43;
-}
+.water { background: #e5f4ff; }
+.exercise { background: #ffede5; }
+.reading { background: #f1eaff; }
+.meditation { background: #e6f8ee; }
+.sleep { background: #fff0e5; }
 
 .habit h3 {
     font-size: 16px;
     margin-bottom: 8px;
+    padding-right: 55px;
 }
 
 .habit p {
     color: #9290a3;
     font-size: 12px;
     margin-bottom: 22px;
+}
+
+.habit-actions {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    display: flex;
+    gap: 9px;
+}
+
+.habit-actions button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 3px;
+}
+
+.habit-actions img {
+    width: 19px;
+    height: 19px;
+}
+
+.complete-btn img {
+    filter: invert(57%) sepia(35%) saturate(700%) hue-rotate(95deg);
+}
+
+.delete-btn img {
+    filter: invert(48%) sepia(65%) saturate(1400%) hue-rotate(315deg);
+}
+
+.complete-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.15);
 }
 
 .progress-info {
@@ -292,57 +397,19 @@ nav a.active {
 .fill {
     height: 100%;
     border-radius: 10px;
+    background: #20a66a;
+    transition: width 0.3s;
 }
 
-.water-fill {
-    width: 83%;
-    background: #48a9ec;
+.empty-message {
+    display: none;
+    text-align: center;
+    color: #89869d;
+    padding: 35px 10px;
+    font-size: 14px;
 }
 
-.exercise-fill {
-    width: 100%;
-    background: #f18b59;
-}
-
-.reading-fill {
-    width: 100%;
-    background: #9771e8;
-}
-
-.meditation-fill {
-    width: 0%;
-    background: #53bd86;
-}
-
-.sleep-fill {
-    width: 0%;
-    background: #e9a05b;
-}
-
-.quote {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: #eeeaff;
-    padding: 22px;
-    border-radius: 15px;
-    margin-bottom: 35px;
-}
-
-.quote>span {
-    font-size: 30px;
-}
-
-.quote h3 {
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.quote p {
-    font-size: 12px;
-    color: #85809c;
-}
-
+/* Footer */
 
 footer {
     text-align: center;
@@ -352,6 +419,7 @@ footer {
     font-size: 12px;
 }
 
+/* Tablet */
 
 @media (max-width: 900px) {
     .summary {
@@ -363,6 +431,7 @@ footer {
     }
 }
 
+/* Mobile */
 
 @media (max-width: 600px) {
     .wrapper {
@@ -385,10 +454,6 @@ footer {
         font-size: 12px;
     }
 
-    .profile {
-        font-size: 12px;
-    }
-
     .intro {
         padding: 30px 0;
     }
@@ -397,8 +462,8 @@ footer {
         font-size: 24px;
     }
 
-    .welcome-icon {
-        font-size: 42px;
+    .welcome-icon img {
+        width: 45px;
     }
 
     .summary {
@@ -411,10 +476,6 @@ footer {
 
     .summary-box h2 {
         font-size: 22px;
-    }
-
-    .summary-top {
-        font-size: 11px;
     }
 
     .habits {
@@ -435,28 +496,13 @@ footer {
         white-space: nowrap;
     }
 
-    .habit-icon img {
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
+    .add-form {
+        flex-direction: column;
     }
 
-    .logo img {
-        width: 35px;
-        height: 35px;
-        object-fit: contain;
+    .add-form button {
+        width: 100%;
     }
 
-    .welcome-icon img {
-        width: 65px;
-        height: 65px;
-        object-fit: contain;
-    }
-
-
-    .logo-icon img {
-        width: 22px;
-        height: 22px;
-        filter: brightness(0) invert(1);
-    }
+    
 }
