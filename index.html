@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f7fc">
     <title>Habitly - Habit Tracker</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -15,135 +16,166 @@
         <!-- Header -->
         <header class="header">
             <div class="logo">
+                <span class="logo-icon">
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/sparkles.svg" alt="">
+                </span>
                 <h2>Habitly</h2>
             </div>
 
-            <nav class="nav">
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="#habits-section">My Habits</a>
-                <a href="#progress-section">Progress</a>
+            <nav aria-label="Main navigation">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#habits">My Habits</a>
+                <a href="#progress">Progress</a>
             </nav>
 
             <div class="profile">
+                <div class="avatar">U</div>
                 <span>Uma</span>
+
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode"
+                    aria-pressed="false">
+                    <img id="theme-icon" src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/moon.svg" alt="">
+                </button>
             </div>
         </header>
 
-        <!-- Dashboard -->
-        <main id="dashboard">
-
-            <!-- Intro -->
-            <section class="intro">
-                <div>
-                    <p id="today-date"></p>
-                    <h1>Good morning!</h1>
-                    <p>Build better habits, one day at a time.</p>
-                </div>
-
-                <img src="images/sprout.svg" alt="Growing plant">
-            </section>
-
-            <!-- Daily Quote -->
-            <section class="quote">
-                <h3>Daily Motivation</h3>
-                <p id="quote-text">Small steps every day lead to big results.</p>
-            </section>
-
-            <!-- Summary Cards -->
-            <section class="summary">
-
-                <div class="summary-box purple">
-                    <p>Total Habits</p>
-                    <h2 id="total-habits">0</h2>
-                </div>
-
-                <div class="summary-box green">
-                    <p>Completed Today</p>
-                    <h2 id="completed-habits">0</h2>
-                </div>
-
-                <div class="summary-box orange">
-                    <p>Best Streak</p>
-                    <h2 id="best-streak">0 days</h2>
-                </div>
-
-                <div class="summary-box blue">
-                    <p>Weekly Completion</p>
-                    <h2 id="weekly-rate">0%</h2>
-                </div>
-
-            </section>
-
-            <!-- Habits Section -->
-            <section class="habit-section" id="habits-section">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>My Habits</h2>
-                        <p id="habit-count">0 habits</p>
-                    </div>
-                </div>
-
-                <!-- Add Habit Form -->
-                <form id="habit-form" class="add-form">
-                    <input type="text" id="habit-input" placeholder="Enter a new habit..." required>
-
-                    <button type="submit">Add Habit</button>
-                </form>
-
-                <!-- Habit Filters -->
-                <div class="habit-filters">
-                    <button type="button" class="filter-btn active" data-filter="all">
-                        All
-                    </button>
-
-                    <button type="button" class="filter-btn" data-filter="done">
-                        Done Today
-                    </button>
-
-                    <button type="button" class="filter-btn" data-filter="pending">
-                        Pending
-                    </button>
-                </div>
-
-                <!-- Habit List -->
-                <div class="habits" id="habit-list"></div>
-
-                <!-- Empty Message -->
-                <p class="empty-message" id="empty-message">
-                    No habits found. Add your first habit!
+        <!-- Welcome -->
+        <section class="intro">
+            <div>
+                <p class="date" id="today-date"></p>
+                <h1>Good morning!</h1>
+                <p class="subtitle">
+                    Small steps every day lead to big changes. Keep going!
                 </p>
+            </div>
 
-            </section>
+            <div class="welcome-icon">
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/sprout.svg" alt="Growing plant">
+            </div>
+        </section>
 
-            <!-- Weekly Progress -->
-            <section class="progress-section" id="progress-section">
+        <!-- Daily Quote -->
+        <section class="quote">
+            <div class="habit-icon exercise">
+                <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/heart.svg" alt="">
+            </div>
 
-                <div class="section-heading">
-                    <div>
-                        <h2>Weekly Progress</h2>
-                        <p>Your habit completion over the last 7 days</p>
-                    </div>
+            <div class="quote-content">
+                <h3>Daily Motivation</h3>
+                <p id="quote-text">Loading your daily motivation...</p>
+                <small id="quote-author"></small>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary" id="progress">
+
+            <div class="summary-box purple">
+                <div class="summary-top">
+                    <span>Total Habits</span>
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/target.svg" alt="">
+                </div>
+                <h2 id="total-habits">00</h2>
+                <p>Your daily goals</p>
+            </div>
+
+            <div class="summary-box green">
+                <div class="summary-top">
+                    <span>Completed Today</span>
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/circle-check.svg" alt="">
+                </div>
+                <h2 id="completed-habits">00</h2>
+                <p>Great progress today</p>
+            </div>
+
+            <div class="summary-box orange">
+                <div class="summary-top">
+                    <span>Best Streak</span>
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/flame.svg" alt="">
+                </div>
+                <h2 id="best-streak">0 Days</h2>
+                <p>Your longest habit streak</p>
+            </div>
+
+            <div class="summary-box blue">
+                <div class="summary-top">
+                    <span>Weekly Completion</span>
+                    <img src="https://cdn.jsdelivr.net/npm/lucide-static@1.84.0/icons/trending-up.svg" alt="">
+                </div>
+                <h2 id="weekly-rate">0%</h2>
+                <p>Last seven days</p>
+            </div>
+
+        </section>
+
+        <!-- Weekly Chart -->
+        <section class="weekly-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Weekly Activity</h2>
+                    <p>Your habit completions over the last seven days.</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-summary">
+                    <span>Completed habits per day</span>
+                    <span id="weekly-total">0 completions</span>
                 </div>
 
-                <div class="chart-container">
-                    <canvas id="weekly-chart"></canvas>
+                <div class="weekly-chart" id="weekly-chart" role="img" aria-label="Weekly habit completion chart">
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits -->
+        <section class="habit-section" id="habits">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Today's Habits</h2>
+                    <p>Build a better version of yourself.</p>
                 </div>
 
-            </section>
+                <span class="habit-count" id="habit-count">
+                    0 of 0 completed
+                </span>
+            </div>
 
-        </main>
+            <form class="add-form" id="habit-form">
+                <input type="text" id="habit-input" placeholder="Enter a new habit..." maxlength="50"
+                    aria-label="New habit name" required>
+                <button type="submit">+ Add Habit</button>
+            </form>
+
+            <div class="habit-filters" aria-label="Filter habits">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    All
+                </button>
+                <button type="button" class="filter-btn" data-filter="done">
+                    Done today
+                </button>
+                <button type="button" class="filter-btn" data-filter="pending">
+                    Pending
+                </button>
+            </div>
+
+            <div class="habits" id="habit-list"></div>
+
+            <p class="empty-message" id="empty-message">
+                No habits found. Add a habit or choose another filter.
+            </p>
+
+        </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>© 2026 Habitly. Build better habits every day.</p>
+        <footer>
+            <p>© 2026 Habitly. Build better habits, one day at a time.</p>
         </footer>
 
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="./script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 
 </html>
